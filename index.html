@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sooyeon Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#11151c);
+--card:light-dark(#ffffff,#1a1f29);
+--ink:light-dark(#212529,#e6e9ef);
+--soft:light-dark(#6c757d,#9aa3b2);
+--line:light-dark(#e9ecef,#2a313d);
+--accent:light-dark(#1b5aa6,#86b6f5);
+--chip:light-dark(#eef3fa,#212a3a);
+--shadow:light-dark(0 1px 3px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+em{color:var(--soft)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--card);box-shadow:var(--shadow)}
+nav .in{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px);display:flex;align-items:center;gap:16px;min-height:56px}
+nav .brand{font-size:19px;color:var(--accent);margin-right:auto;white-space:nowrap;flex:none}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;color:var(--soft);font-weight:400;padding:14px 9px}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:720px){nav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:10px}nav .links{margin-inline:-9px}nav .links a{padding:10px 9px}}
+
+.page{max-width:1140px;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:var(--card);border-radius:6px;box-shadow:var(--shadow)}
+.profile{position:sticky;top:80px;padding:24px;text-align:center}
+@media(max-width:860px){.profile{position:static}}
+.profile img{width:100%;max-width:190px;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%;display:block;margin:0 auto}
+.profile h1{font-size:28px;line-height:1.1;margin:14px 0 6px;font-weight:700}
+.profile .ko{font-family:"Noto Sans KR",sans-serif;font-size:14px}
+.profile .meta{font-size:14px;line-height:1.5;margin-top:2px}
+.profile .links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.profile .links a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px}
+.profile .links a:hover{background:var(--chip);text-decoration:none}
+
+main{display:grid;gap:20px}
+.intro{padding:clamp(22px,3.5vw,38px)}
+.intro .hi{font-size:19px;font-weight:700;margin:0 0 12px}
+.intro p{margin:0 0 14px}
+.intro p:last-child{margin:0}
+.intro .ko{color:var(--soft);font-size:15px}
+
+.box > h2{font-size:20px;font-weight:700;margin:0;padding:16px 20px;border-bottom:1px solid var(--line)}
+.box .body{padding:8px 20px 18px}
+
+.pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:18px 20px}
+.pub .thumb{background:#fff;border:1px solid #e3e6ea;border-radius:4px;padding:6px}
+.pub .thumb img{width:100%;height:auto;display:block}
+.pub h3{font-size:19px;font-weight:400;line-height:1.3;margin:0 0 4px}
+.pub .venue{font-style:italic;color:var(--soft);font-size:15px;margin:0 0 8px}
+.pub p{margin:0 0 6px;font-size:15px}
+.pub .nums{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft)}
+.pub .nums b{color:var(--accent);font-size:16px}
+@media(max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}}
+
+.sub{font-size:18px;font-weight:700;margin:18px 0 6px}
+.sub:first-child{margin-top:8px}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;align-items:start}
+.row + .row{border-top:1px solid var(--line)}
+.logo{width:46px;height:28px;padding:0 3px;border-radius:6px;background:var(--chip);color:var(--accent);font-size:10.5px;line-height:1;font-weight:700;display:grid;place-items:center;margin-top:1px;white-space:nowrap;overflow:hidden}
+.row .name{font-size:16.5px}
+.row .role{font-size:14px;color:var(--soft)}
+.row .when{font-size:14px;font-style:italic;color:var(--soft);white-space:nowrap;text-align:right}
+.row ul{grid-column:2/-1;margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.row li{margin:1px 0}
+@media(max-width:560px){.row{grid-template-columns:46px minmax(0,1fr)}.row .when{grid-column:2;text-align:left}}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding-top:16px}
+.pc{border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column}
+.pc .pt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.pc h3{font-size:16.5px;font-weight:700;margin:0;line-height:1.35}
+.pc .when{font-size:13.5px;font-style:italic;color:var(--soft);white-space:nowrap}
+.pc .po{font-size:14px;color:var(--accent);font-weight:700;margin-top:2px}
+.pc ul{margin:8px 0 10px;padding-left:18px;font-size:14.5px;line-height:1.55}
+.pc li{margin:2px 0}
+.pc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pc .tags span{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--chip);color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:6px 0 0;padding:0}
+.chips li{padding:4px 12px;border-radius:99px;background:var(--chip);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 24px}
+
+.news{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:10px 20px 16px;font-size:15px}
+.news .yr{color:var(--soft);padding-top:6px;font-size:14px}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.news li span:last-child{font-style:italic;color:var(--soft);white-space:nowrap;font-size:14px}
+.news .gap{grid-column:1/-1;height:6px}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .in{max-width:1140px;margin:0 auto;padding:18px max(4vw,16px);font-size:14px;font-style:italic;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="brand" href="#top">Sooyeon Kim</a>
+    <div class="links">
+      <a href="#top">About</a>
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#news">News</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page" id="top">
+
+  <aside class="card profile">
+    <img src="photo.jpg" alt="Sooyeon Kim">
+    <h1>Sooyeon Kim</h1>
+    <div class="ko">김수연</div>
+    <div class="meta">Undergraduate | IE &amp; CS | SNU</div>
+    <div class="links">
+      <a href="https://helix-planarian-e94.notion.site/sooyeon-kim">Portfolio</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="card intro">
+      <p class="hi">Hi! I'm Sooyeon.</p>
+      <p>I'm a senior at Seoul National University, studying Industrial Engineering and Computer Science in the College of Liberal Studies. I'm a data analyst with a background in project management, and I like solving problems with data and turning analysis into business insight.</p>
+      <p>I work across data analytics, predictive modeling and LLM development. My recent research, with the SNU Data Science &amp; Business Analytics Lab, looks at retrieval-augmented generation: spotting questions the corpus cannot answer before retrieval even runs.</p>
+      <p class="ko">프로젝트 관리 경험을 갖춘 데이터 분석가입니다. 데이터로 문제를 해결하고 비즈니스 인사이트를 도출하는 일에 열정이 있으며, 산업공학과 컴퓨터공학을 바탕으로 데이터 분석, 예측 모델링, LLM 개발을 해 왔습니다.</p>
+    </section>
+
+    <section class="card box" id="research">
+      <h2>Research</h2>
+      <div class="pub">
+        <div class="thumb"><img src="figure1.png" alt="Figure 1: standard RAG retrieves for every query, while the proposed pre-retrieval classifier sends answerable queries to retrieval and returns an abstention for unanswerable ones"></div>
+        <div>
+          <h3>Learning Whether the Corpus Can Answer</h3>
+          <p class="venue">Submitted to ACL Rolling Review, October 2026</p>
+          <p>A lightweight contrastive-learning classifier that flags queries with no evidence in the corpus before retrieval, so unanswerable queries skip retrieval and generation.</p>
+          <div class="nums">
+            <span>Best among pre-retrieval detectors on <b>4</b> QA benchmarks</span>
+            <span><b>13.8%</b> fewer retrieval and LLM calls</span>
+            <span><b>86.8%+</b> accuracy kept on answerable queries</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card box" id="education">
+      <h2>Education</h2>
+      <div class="body">
+        <div class="row">
+          <div class="logo">SNU</div>
+          <div><div class="name">Seoul National University</div><div class="role">B.S. candidate, College of Liberal Studies (Industrial Engineering, Computer Science) · GPA 4.08 / 4.3</div></div>
+          <div class="when">Mar. 2022 – Present</div>
+        </div>
+        <div class="row">
+          <div class="logo">UCB</div>
+          <div><div class="name">University of California, Berkeley</div><div class="role">Exchange Student, Industrial Engineering · GPA 4.0 / 4.0</div></div>
+          <div class="when">Aug. 2023 – Dec. 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card box" id="experience">
+      <h2>Experience</h2>
+      <div class="body">
+        <h3 class="sub">Research</h3>
+        <div class="row">
+          <div class="logo">DSBA</div>
+          <div><div class="name">Data Science &amp; Business Analytics Lab, SNU</div><div class="role">Research Intern</div></div>
+          <div class="when">Jan. 2026 – Dec. 2026</div>
+          <ul>
+            <li>Computer Vision, Natural Language Processing, Time Series 스터디</li>
+            <li>대한산업공학회 춘계공동학술대회 포스터 발표</li>
+            <li>RAG 환경에서 답변 불가능 질의를 탐지하는 프레임워크 연구 및 논문 작성</li>
+          </ul>
+        </div>
+        <div class="row">
+          <div class="logo">UNIST</div>
+          <div><div class="name">Language and Intelligence Lab, UNIST</div><div class="role">Research Intern</div></div>
+          <div class="when">Jan. 2024 – Sep. 2024</div>
+          <ul>
+            <li>LLM 및 RAG 연구 논문 리뷰</li>
+            <li>RAG에서 Detecting Unanswerable Questions 개인 연구 진행</li>
+          </ul>
+        </div>
+
+        <h3 class="sub">Industry</h3>
+        <div class="row">
+          <div class="logo">SDS</div>
+          <div><div class="name">Samsung SDS</div><div class="role">연구장학생 인턴</div></div>
+          <div class="when">Jun. 2026 – Jul. 2026</div>
+          <ul>
+            <li>삼성전표번호 기반 전표 엑셀 파일 자동 생성 프로그램 개발</li>
+            <li>Fabrix API를 활용해 전표 필드별 설명 및 엑셀 파일 수정 가이드를 AI로 자동 생성·제공</li>
+            <li>MCP 기반 ABAP 프로그램 개발</li>
+          </ul>
+        </div>
+        <div class="row">
+          <div class="logo">LV</div>
+          <div><div class="name">LEVIT</div><div class="role">Data Analyst Intern, Strategy Team</div></div>
+          <div class="when">Feb. 2025 – Jun. 2025</div>
+          <ul>
+            <li>다양한 AB 테스트 실험 결과 분석 및 초기 지표로 장기 지표를 예측하는 방법 도출</li>
+            <li>AB 테스트 결과 분석 자동화 및 대시보드화 파이프라인 구축</li>
+            <li>식단 추천 LLM 개발에 참여, 전략팀 소속으로 회사 OKR 설정에 기여</li>
+          </ul>
+        </div>
+        <div class="row">
+          <div class="logo">MS</div>
+          <div><div class="name">MySmaX</div><div class="role">Intern</div></div>
+          <div class="when">Aug. 2024</div>
+          <ul>
+            <li>스마트팜 IoT 데이터를 활용한 QA봇 및 제어보드 구축</li>
+            <li>SQL로 필요한 데이터 추출, unsloth로 LLM 챗봇 구성, streamlit으로 제어보드 및 챗봇 제작</li>
+          </ul>
+        </div>
+
+        <h3 class="sub">Leadership &amp; activities</h3>
+        <div class="row">
+          <div class="logo">GH</div>
+          <div><div class="name">Growth Hackers (Business Data Professionals of SNU)</div><div class="role">Project Manager, Education Team</div></div>
+          <div class="when">Mar. 2024 – Dec. 2024</div>
+          <ul>
+            <li>6명 팀을 이끌어 수요 예측 모델링 프로젝트 진행</li>
+            <li>데이터 분석 및 Growth Hacking 학습과 실습, 교육팀 소속으로 리크루팅과 에듀 세션 진행</li>
+          </ul>
+        </div>
+        <div class="row">
+          <div class="logo">CLS</div>
+          <div><div class="name">서울대학교 자유전공학부 해밀반</div><div class="role">제14대 학생회장</div></div>
+          <div class="when">Dec. 2022 – Nov. 2023</div>
+          <ul>
+            <li>해밀반 재학생 200명 대표, 브랜딩 사업과 MT 등 다양한 행사 기획 및 진행</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card box" id="projects">
+      <h2>Projects</h2>
+      <div class="body pgrid">
+        <article class="pc"><div class="pt"><h3>자유전공학부 전공위키 QA봇</h3><span class="when">Jan. 2025 – Feb. 2025</span></div><div class="po">SNU CLS GPT</div><ul><li>자유전공학부 학생들의 전공 관련 궁금증 해소를 위한 ‘전공위키’ 데이터 기반 QA봇 구축</li><li>QA봇이 탑재된 웹사이트 제작 및 배포</li></ul><div class="tags"><span>QA Bot</span><span>Supabase</span><span>AWS</span><span>Next.js</span></div></article>
+        <article class="pc"><div class="pt"><h3>LTV 및 ROAS 커브 예측 모델링</h3><span class="when">Nov. 2024 – Dec. 2024</span></div><div class="po">슈퍼센트</div><ul><li>광고 캠페인별 LTV 예측을 위해 sBG 및 다양한 Bayesian 모델 피팅</li><li>3일까지의 ROAS로 유입 후 30일 ROAS를 예측하는 ML 모델 개발, 기존 대비 약 50% 성능 개선</li></ul><div class="tags"><span>sBG</span><span>Bayesian</span><span>ML</span></div></article>
+        <article class="pc"><div class="pt"><h3>표정 기반 감정 인식 모델과 전시회</h3><span class="when">Aug. 2024 – Dec. 2024</span></div><div class="po">Emotion Detection</div><ul><li>감정 표현 방법과 정도의 차이를 알려 의사소통의 오해를 줄이자는 목표로 전시회 기획</li><li>개인별 감정별 사진 데이터 추출</li><li>감정 표현 유형별 감정 인식 딥러닝 모델 구축</li></ul><div class="tags"><span>Deep Learning</span><span>Computer Vision</span></div></article>
+        <article class="pc"><div class="pt"><h3>제품 수요 예측 모델</h3><span class="when">Jul. 2024 – Aug. 2024</span></div><div class="po">블리몽키즈</div><ul><li>과거 판매 데이터로 주차별·제품별 수요 예측 모델 구축, 기존 대비 약 40% 성능 개선</li><li>재고 부족으로 인한 매출 손실 최소화에 기여</li></ul><div class="tags"><span>ARIMA</span><span>ML</span><span>Deep Learning</span><span>Time Series</span></div></article>
+        <article class="pc"><div class="pt"><h3>유저 세그멘테이션과 식후 혈당 예측</h3><span class="when">Apr. 2024 – Jun. 2024</span></div><div class="po">글루코핏</div><ul><li>유저 리텐션을 다양하게 정의하고 분석, 리텐션을 높이기 위한 전략 도출</li><li>최고 혈당 예측 모델 정확도 약 30% 개선 및 혈당 개형 예측 모델링</li></ul><div class="tags"><span>Segmentation</span><span>Retention</span><span>Prediction</span></div></article>
+        <article class="pc"><div class="pt"><h3>장애인 이동권을 위한 지하철 네트워크 분석</h3><span class="when">Apr. 2022 – Jun. 2022</span></div><div class="po">Network Analysis</div><ul><li>지하철 승하차 데이터로 일반 승객과 장애인 승객의 이동 양상을 네트워크 분석으로 파악</li><li>분석 결과와 역내 장애인 편의시설 자료를 바탕으로 이동권 보장 전략 고민</li></ul><div class="tags"><span>Gephi</span><span>Kepler</span><span>Network Analysis</span></div></article>
+      </div>
+    </section>
+
+    <section class="card box" id="skills">
+      <h2>Skills &amp; Honors</h2>
+      <div class="body three">
+        <div>
+          <h3 class="sub">Skills</h3>
+          <ul class="chips"><li>Data Analysis</li><li>Python &amp; SQL</li><li>Machine Learning</li><li>LLM</li><li>Growth Hacking</li><li>Team Leadership</li></ul>
+        </div>
+        <div>
+          <h3 class="sub">Certifications</h3>
+          <ul class="chips"><li>SQLD</li><li>ADsP</li><li>TOEIC 980/990</li><li>OPIc IH</li></ul>
+        </div>
+        <div>
+          <h3 class="sub">Competitions</h3>
+          <ul class="chips"><li>“Birth By Us” Case Competition</li><li>Optimization Grand Challenge 2025</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card box" id="news">
+      <h2>News</h2>
+      <div class="news">
+        <div class="yr">2026</div>
+        <ul>
+          <li><span>Submitted a paper on detecting unanswerable queries in RAG to ACL Rolling Review.</span><span>Oct.</span></li>
+          <li><span>Joined the SNU Data Science &amp; Business Analytics Lab as a research intern.</span><span>Jan.</span></li>
+        </ul>
+        <div class="gap"></div>
+        <div class="yr">2025</div>
+        <ul>
+          <li><span>Selected as a Samsung SDS research scholarship student (연구장학생).</span><span>Dec.</span></li>
+          <li><span>Started as a data analyst intern on the LEVIT strategy team.</span><span>Feb.</span></li>
+        </ul>
+        <div class="gap"></div>
+        <div class="yr">2023</div>
+        <ul>
+          <li><span>Exchange semester in Industrial Engineering at UC Berkeley.</span><span>Aug.</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer><div class="in">Last updated: Dec 19, 2026</div></footer>
+
+</body>
+</html>
